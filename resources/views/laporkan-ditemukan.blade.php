@@ -5,330 +5,408 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporkan Barang Ditemukan | TemuBarang</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #eae9f3;
-            color: #171717;
-        }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #eae9f3;
+        color: #171717;
+    }
 
-        .header {
-            min-height: 138px;
-            padding: 20px 4%;
-            background: linear-gradient(110deg, #233f9b, #0b294b);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px #999;
-        }
+    /* HEADER */
+    .header {
+        min-height: 100px;
+        padding: 10px 5%;
+        background: linear-gradient(110deg, #233f9b, #0b294b);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px #999;
+    }
 
-        .brand img {
-            width: 235px;
-            max-width: 65vw;
-            height: auto;
-            object-fit: contain;
-        }
+    .brand img {
+        width: clamp(130px, 18vw, 190px);
+        max-width: 65vw;
+        height: 80px;
+        object-fit: contain;
+    }
 
-        .exit-btn {
-            padding: 10px 25px;
-            border: 2px solid #dbe4ff;
-            border-radius: 30px;
-            background: rgba(255,255,255,.15);
-            color: white;
-            font-size: 22px;
-            cursor: pointer;
-        }
+    .exit-btn {
+        padding: 8px 20px;
+        border: 2px solid #dbe4ff;
+        border-radius: 30px;
+        background: rgba(255,255,255,.15);
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+    }
 
+    .exit-btn:hover {
+        background: rgba(255,255,255,.3);
+    }
+
+    /* KONTEN */
+    .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: auto;
+        padding: 30px 4% 40px;
+    }
+
+    .page-title {
+        font-size: clamp(24px, 2.5vw, 32px);
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 28px;
+        color: #555;
+    }
+
+    /* FORM GRID */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        align-items: start;
+    }
+
+    .column {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* PANEL */
+    .panel {
+        padding: 22px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 7px #9995;
+    }
+
+    .panel-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        font-size: 21px;
+    }
+
+    .panel-icon {
+        flex-shrink: 0;
+        width: 43px;
+        height: 43px;
+        object-fit: contain;
+        padding: 5px;
+        border-radius: 7px;
+        background: #7d9bff;
+        box-shadow: 0 1px 4px #aaa;
+    }
+
+    /* INPUT */
+    .field {
+        margin-bottom: 18px;
+    }
+
+    .field:last-child {
+        margin-bottom: 0;
+    }
+
+    label, .field-label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 15px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        border: 1px solid #d4d4d4;
+        border-radius: 8px;
+        background: white;
+        color: #292929;
+        font: inherit;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: 2px solid #9cb5ff;
+        border-color: #1749bd;
+    }
+
+    textarea {
+        min-height: 85px;
+        resize: vertical;
+    }
+
+    /* TANGGAL */
+    .date-fields {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .date-fields select {
+        min-width: 0;
+    }
+
+    /* WAKTU */
+    .radio-options {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 7px 2px 0;
+    }
+
+    .radio-options label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    .radio-options input {
+        width: 17px;
+        min-height: auto;
+        height: 17px;
+        accent-color: #333;
+    }
+
+    input[type="file"] {
+        padding: 5px;
+        font-size: 13px;
+    }
+
+    /* BUTTON */
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .action-btn {
+        width: 190px;
+        min-height: 48px;
+        border: none;
+        border-radius: 25px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 2px 4px #bbb;
+        transition: .2s;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        opacity: .9;
+    }
+
+    .cancel-btn {
+        background: white;
+        color: #111;
+    }
+
+    .submit-btn {
+        background: #1046bd;
+        color: white;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0,0,0,.5);
+    }
+
+    .modal-overlay.show {
+        display: flex;
+    }
+
+    .modal {
+        width: 100%;
+        max-width: 420px;
+        padding: 28px;
+        border-radius: 14px;
+        background: white;
+        text-align: center;
+        box-shadow: 0 5px 20px #3335;
+    }
+
+    .modal h2 {
+        margin-bottom: 12px;
+        font-size: 22px;
+    }
+
+    .modal p {
+        margin-bottom: 22px;
+        line-height: 1.5;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .modal-actions button {
+        padding: 10px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .yes-btn {
+        background: #1046bd;
+        color: white;
+    }
+
+    .no-btn {
+        background: #e5e5e5;
+        color: #222;
+    }
+
+    /* TABLET */
+    @media (max-width: 850px) {
         .container {
-            padding: 40px 4% 48px;
-        }
-
-        .page-title {
-            font-size: 34px;
-            margin-bottom: 12px;
-        }
-
-        .subtitle {
-            font-size: 20px;
-            margin-bottom: 46px;
+            padding: 26px 4%;
         }
 
         .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px 32px;
-            align-items: start;
+            gap: 18px;
         }
 
         .column {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
+            gap: 18px;
         }
 
         .panel {
-            padding: 25px;
-            background: white;
-            border-radius: 7px;
-            box-shadow: 0 1px 7px #999;
+            padding: 18px;
         }
 
         .panel-title {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-bottom: 28px;
-            font-size: 25px;
+            font-size: 19px;
+            gap: 10px;
         }
 
         .panel-icon {
-            width: 52px;
-            height: 52px;
-            object-fit: contain;
-            padding: 5px;
-            border-radius: 5px;
-            background: #7d9bff;
-            box-shadow: 0 1px 4px #aaa;
-        }
-
-        .field {
-            margin-bottom: 22px;
-        }
-
-        .field:last-child {
-            margin-bottom: 0;
-        }
-
-        label, .field-label {
-            display: block;
-            margin-bottom: 9px;
-            font-size: 17px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            min-height: 46px;
-            padding: 11px 14px;
-            border: 1px solid #d4d4d4;
-            border-radius: 10px;
-            background: white;
-            color: #292929;
-            font: inherit;
-            font-size: 16px;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: 2px solid #9cb5ff;
-            border-color: #1749bd;
-        }
-
-        textarea {
-            min-height: 88px;
-            resize: vertical;
-        }
-
-        .date-fields {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-        }
-
-        .date-fields select {
-            min-width: 0;
+            width: 40px;
+            height: 40px;
         }
 
         .radio-options {
-            display: flex;
-            justify-content: space-between;
             gap: 12px;
-            padding: 8px 4px 0;
+        }
+    }
+
+    /* HP */
+    @media (max-width: 650px) {
+        .header {
+            min-height: 78px;
+            padding: 8px 5%;
         }
 
-        .radio-options label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0;
-            white-space: nowrap;
+        .brand img {
+            width: 130px;
+            height: 65px;
         }
 
-        .radio-options input {
-            width: 18px;
-            min-height: auto;
-            height: 18px;
-            accent-color: #333;
-        }
-
-        input[type="file"] {
-            padding: 6px;
+        .exit-btn {
+            padding: 7px 15px;
             font-size: 14px;
         }
 
+        .container {
+            padding: 24px 5% 30px;
+        }
+
+        .page-title {
+            font-size: 24px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .column {
+            gap: 18px;
+        }
+
+        .panel {
+            padding: 18px;
+        }
+
+        .panel-title {
+            margin-bottom: 18px;
+            font-size: 19px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
         .actions {
-            display: flex;
-            gap: 35px;
-            margin-top: 32px;
+            gap: 10px;
+            margin-top: 22px;
         }
 
         .action-btn {
-            width: 248px;
-            min-height: 56px;
-            border: none;
-            border-radius: 28px;
-            font-size: 21px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 2px 4px #bbb;
-        }
-
-        .cancel-btn {
-            background: white;
-            color: #111;
-        }
-
-        .submit-btn {
-            background: #1046bd;
-            color: white;
-        }
-
-        .action-btn:hover, .exit-btn:hover {
-            opacity: .88;
-        }
-
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 10;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(0,0,0,.5);
-        }
-
-        .modal-overlay.show {
-            display: flex;
+            flex: 1;
+            width: auto;
+            min-height: 45px;
+            font-size: 15px;
         }
 
         .modal {
-            width: 100%;
-            max-width: 420px;
-            padding: 30px;
-            border-radius: 14px;
-            background: white;
-            text-align: center;
-            box-shadow: 0 5px 20px #3335;
+            padding: 20px;
+        }
+    }
+
+    /* HP KECIL */
+    @media (max-width: 380px) {
+        .date-fields {
+            grid-template-columns: 1fr;
         }
 
-        .modal h2 {
-            margin-bottom: 12px;
+        .radio-options {
+            justify-content: space-between;
+            gap: 6px;
         }
 
-        .modal p {
-            margin-bottom: 24px;
-            line-height: 1.5;
+        .radio-options label {
+            gap: 4px;
+            font-size: 13px;
         }
 
-        .modal-actions {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
+        .panel {
+            padding: 15px;
         }
+    }
+</style>
 
-        .modal-actions button {
-            padding: 10px 25px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .yes-btn {
-            background: #1046bd;
-            color: white;
-        }
-
-        .no-btn {
-            background: #e5e5e5;
-            color: #222;
-        }
-
-        @media (max-width: 800px) {
-            .header {
-                min-height: 100px;
-                padding: 18px 5%;
-            }
-
-            .brand img {
-                width: 180px;
-            }
-
-            .exit-btn {
-                padding: 9px 16px;
-                font-size: 17px;
-            }
-
-            .container {
-                padding: 28px 5%;
-            }
-
-            .page-title {
-                font-size: 27px;
-            }
-
-            .subtitle {
-                font-size: 17px;
-                margin-bottom: 28px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 22px;
-            }
-
-            .column {
-                gap: 22px;
-            }
-
-            .panel {
-                padding: 20px;
-            }
-
-            .panel-title {
-                font-size: 21px;
-            }
-
-            .actions {
-                gap: 14px;
-            }
-
-            .action-btn {
-                width: 50%;
-                font-size: 17px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .radio-options {
-                gap: 6px;
-            }
-
-            .radio-options label {
-                gap: 4px;
-                font-size: 14px;
-            }
-
-            .date-fields {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 </head>
 
 <body>

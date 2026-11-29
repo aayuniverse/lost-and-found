@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,7 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         :root {
             --navy: #173778;
@@ -21,7 +24,6 @@
         }
 
         body {
-            margin: 0;
             min-height: 100vh;
             font-family: 'Poppins', Arial, sans-serif;
             color: white;
@@ -33,15 +35,16 @@
         body::before {
             content: "";
             position: fixed;
-            inset: 96px 0 0;
-            background: url('/images/background-batik.png') center / cover no-repeat;
-            opacity: .55;
+            inset: 75px 0 0;
+            background: url('{{ asset("images/background-batik.png") }}') center / cover no-repeat;
+            opacity: .38;
             z-index: -1;
         }
 
+        /* HEADER */
         .site-header {
-            min-height: 96px;
-            padding: 16px 32px;
+            height: 75px;
+            padding: 10px 5%;
             display: flex;
             align-items: center;
             position: relative;
@@ -51,58 +54,67 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 9px;
             color: white;
             text-decoration: none;
         }
 
         .brand-logo {
-            width: 60px;
-            height: 60px;
+            width: 46px;
+            height: 46px;
             object-fit: contain;
             flex-shrink: 0;
         }
 
         .brand-name {
             margin: 0;
-            font-size: 24px;
+            font-size: 18px;
             font-weight: 800;
             line-height: 1;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
         }
 
         .brand-tagline {
-            margin-top: 5px;
+            margin-top: 4px;
             color: #fff000;
-            font-size: 10px;
+            font-size: 8px;
             font-weight: 500;
             line-height: 1.35;
-            letter-spacing: .6px;
+            letter-spacing: .5px;
         }
 
+        /* AREA LOGIN */
         .login-wrapper {
             width: 100%;
+            min-height: calc(100vh - 75px);
             display: flex;
             justify-content: center;
-            padding: 42px 20px 48px;
+            align-items: center;
+            padding: 25px 20px 35px;
         }
 
+        /* CARD LOGIN */
         .login-panel {
             width: 100%;
-            max-width: 440px;
+            max-width: 365px;
             position: relative;
-            padding: 92px 32px 30px;
-            border: 2px solid rgba(255, 255, 255, .8);
+            padding: 68px 25px 22px;
+            border: 1.5px solid rgba(255, 255, 255, .75);
             border-radius: 12px;
-            background: linear-gradient(110deg, rgba(222, 231, 244, .43), rgba(30, 57, 94, .72));
-            box-shadow: 0 5px 15px rgba(0, 0, 0, .18);
+            background: linear-gradient(
+                115deg,
+                rgba(222, 231, 244, .36),
+                rgba(30, 57, 94, .76)
+            );
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .20);
         }
 
+        /* LOGO */
         .logo-panel {
-            width: 180px;
-            height: 100px;
+            width: 125px;
+            height: 68px;
             position: absolute;
-            top: -28px;
+            top: -19px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
@@ -110,145 +122,23 @@
             align-items: center;
             background: var(--white);
             border-radius: 8px;
-            box-shadow: 0 3px 7px rgba(0, 0, 0, .25);
+            box-shadow: 0 3px 7px rgba(0, 0, 0, .22);
         }
 
         .logo-panel img {
-            width: 76px;
-            height: 76px;
+            width: 55px;
+            height: 55px;
             object-fit: contain;
         }
 
-        .form-group { margin-bottom: 16px; }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .input-group {
-            display: flex;
-            min-height: 46px;
+        /* NOTIFIKASI */
+        .alert-error,
+        .alert-success {
+            margin-bottom: 12px;
+            padding: 9px 11px;
             border-radius: 6px;
-            background: var(--white);
-            box-shadow: 0 2px 7px rgba(0, 0, 0, .25);
-            overflow: hidden;
-        }
-
-        .input-icon {
-            width: 46px;
-            min-width: 46px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #fffdfd;
-            border-right: 1px solid #dedede;
-        }
-
-        .input-icon img, .input-icon svg {
-            width: 21px;
-            height: 21px;
-            object-fit: contain;
-        }
-
-        .input-icon svg { fill: #080808; }
-
-        .input-group input {
-            width: 100%;
-            min-width: 0;
-            padding: 11px 12px;
-            border: none;
-            outline: none;
-            background: transparent;
-            color: #222;
-            font-family: inherit;
-            font-size: 14px;
-        }
-
-        .input-group input::placeholder { color: #a5a5a5; }
-        .input-group:focus-within { outline: 2px solid var(--yellow); }
-
-        .forgot-password {
-            display: block;
-            margin: 12px 0 22px;
-            color: white;
-            text-align: right;
-            font-size: 13px;
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        .forgot-password:hover, .register-link:hover { text-decoration: underline; }
-
-        .login-button {
-            width: 100%;
-            min-height: 46px;
-            border: none;
-            border-radius: 6px;
-            background: var(--yellow);
-            color: #173778;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 2px 7px rgba(0, 0, 0, .25);
-            transition: background .2s, transform .2s;
-        }
-
-        .login-button:hover { background: #f3c400; transform: translateY(-1px); }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 24px 0 16px;
-            color: white;
-            font-size: 13px;
-        }
-
-        .divider::before, .divider::after {
-            content: "";
-            height: 1px;
-            flex: 1;
-            background: rgba(255, 255, 255, .8);
-        }
-
-        .google-button {
-            min-height: 46px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            border: none;
-            border-radius: 6px;
-            background: var(--white);
-            color: #222;
-            font-family: inherit;
-            font-size: 13px;
-            text-decoration: none;
-            box-shadow: 0 2px 7px rgba(0, 0, 0, .25);
-            cursor: pointer;
-        }
-
-        .google-button img { width: 22px; height: 22px; object-fit: contain; }
-
-        .register-text {
-            margin: 20px 0 0;
-            text-align: center;
-            font-size: 13px;
+            font-size: 11px;
             line-height: 1.6;
-        }
-
-        .register-link { color: #fff000; font-weight: 600; text-decoration: none; }
-
-        .alert-error, .alert-success {
-            margin-bottom: 16px;
-            padding: 10px 12px;
-            border-radius: 6px;
-            font-size: 12px;
         }
 
         .alert-error {
@@ -263,38 +153,236 @@
             color: white;
         }
 
-        @media (max-width: 600px) {
-            body::before { top: 80px; background-position: center; }
-
-            .site-header {
-                min-height: 80px;
-                padding: 12px 16px;
-            }
-
-            .brand { gap: 9px; }
-            .brand-logo { width: 48px; height: 48px; }
-            .brand-name { font-size: 19px; letter-spacing: 1.5px; }
-            .brand-tagline { font-size: 8px; }
-
-            .login-wrapper { padding: 42px 16px 30px; }
-
-            .login-panel {
-                max-width: 420px;
-                padding: 84px 20px 24px;
-            }
-
-            .logo-panel { width: 150px; height: 88px; top: -25px; }
-            .logo-panel img { width: 66px; height: 66px; }
-            .form-group label { font-size: 13px; }
+        /* FORM */
+        .form-group {
+            margin-bottom: 12px;
         }
 
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .input-group {
+            display: flex;
+            min-height: 41px;
+            border-radius: 6px;
+            background: var(--white);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+            overflow: hidden;
+        }
+
+        .input-icon {
+            width: 40px;
+            min-width: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fffdfd;
+            border-right: 1px solid #dedede;
+        }
+
+        .input-icon img,
+        .input-icon svg {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .input-icon svg {
+            fill: #080808;
+        }
+
+        .input-group input {
+            width: 100%;
+            min-width: 0;
+            padding: 9px 10px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #222;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .input-group input::placeholder {
+            color: #a5a5a5;
+        }
+
+        .input-group:focus-within {
+            outline: 2px solid var(--yellow);
+        }
+
+        /* LUPA PASSWORD */
+        .forgot-password {
+            display: block;
+            margin: 9px 0 15px;
+            color: white;
+            text-align: right;
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover,
+        .register-link:hover {
+            text-decoration: underline;
+        }
+
+        /* TOMBOL MASUK */
+        .login-button {
+            width: 100%;
+            min-height: 41px;
+            border: none;
+            border-radius: 6px;
+            background: var(--yellow);
+            color: #173778;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+            transition: .2s;
+        }
+
+        .login-button:hover {
+            background: #f3c400;
+            transform: translateY(-1px);
+        }
+
+        /* PEMBATAS */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 17px 0 12px;
+            color: white;
+            font-size: 11px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: rgba(255, 255, 255, .75);
+        }
+
+        /* GOOGLE */
+        .google-button {
+            min-height: 41px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: none;
+            border-radius: 6px;
+            background: var(--white);
+            color: #222;
+            font-family: inherit;
+            font-size: 11px;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+            cursor: pointer;
+        }
+
+        .google-button img {
+            width: 19px;
+            height: 19px;
+            object-fit: contain;
+        }
+
+        /* DAFTAR */
+        .register-text {
+            margin: 14px 0 0;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .register-link {
+            color: #fff000;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* TABLET */
+        @media (max-width: 768px) {
+            .login-panel {
+                max-width: 355px;
+            }
+        }
+
+        /* HP */
+        @media (max-width: 600px) {
+            body::before {
+                top: 65px;
+                background-position: center;
+            }
+
+            .site-header {
+                height: 65px;
+                padding: 8px 16px;
+            }
+
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .brand-name {
+                font-size: 16px;
+                letter-spacing: 1px;
+            }
+
+            .brand-tagline {
+                font-size: 7px;
+            }
+
+            .login-wrapper {
+                min-height: calc(100vh - 65px);
+                padding: 30px 16px 24px;
+            }
+
+            .login-panel {
+                max-width: 340px;
+                padding: 66px 20px 20px;
+            }
+
+            .logo-panel {
+                width: 115px;
+                height: 62px;
+                top: -18px;
+            }
+
+            .logo-panel img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* HP KECIL */
         @media (max-width: 360px) {
-            .login-panel { padding-right: 15px; padding-left: 15px; }
-            .brand-logo { width: 42px; height: 42px; }
-            .brand-name { font-size: 17px; }
+            .login-panel {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+
+            .brand-logo {
+                width: 36px;
+                height: 36px;
+            }
+
+            .brand-name {
+                font-size: 15px;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <header class="site-header">
@@ -427,5 +515,3 @@
 
 </body>
 </html>
-
-

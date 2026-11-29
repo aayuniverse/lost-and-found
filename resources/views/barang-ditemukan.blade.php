@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -26,9 +25,9 @@
 
         /* HEADER */
         .header {
-            min-height: 145px;
+            min-height: 100px;
             width: 100%;
-            padding: 15px 4%;
+            padding: 12px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -39,21 +38,21 @@
 
         .logo {
             display: block;
-            width: 280px;
+            width: 190px;
             max-width: 70%;
-            height: 115px;
+            height: 80px;
             object-fit: contain;
             object-position: left center;
         }
 
         .exit-btn {
             flex-shrink: 0;
-            padding: 10px 27px;
-            border: 3px solid #dce4f5;
+            padding: 9px 24px;
+            border: 2px solid #dce4f5;
             border-radius: 35px;
             background: rgba(255, 255, 255, .12);
             color: white;
-            font-size: 25px;
+            font-size: 18px;
             cursor: pointer;
             transition: background .2s ease;
         }
@@ -65,29 +64,29 @@
         /* LAYOUT UTAMA */
         .page {
             width: 100%;
-            max-width: 1800px;
+            max-width: 1500px;
             margin: 0 auto;
-            padding: 45px 4% 55px;
+            padding: 35px 5% 45px;
         }
 
         .report-action {
             display: flex;
             justify-content: flex-end;
-            margin: 0 0 42px;
+            margin: 0 0 35px;
         }
 
         .report-button {
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            min-height: 56px;
-            padding: 13px 25px;
-            border-radius: 16px;
+            min-height: 48px;
+            padding: 12px 25px;
+            border-radius: 14px;
             background: #233f9e;
             color: white;
             text-decoration: none;
             text-align: center;
-            font-size: 20px;
+            font-size: 17px;
             font-weight: 700;
             transition: background .2s ease, transform .2s ease;
         }
@@ -99,8 +98,8 @@
 
         .content-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 250px;
-            gap: 30px;
+            grid-template-columns: minmax(0, 1fr) 220px;
+            gap: 28px;
             align-items: start;
         }
 
@@ -114,31 +113,37 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 18px;
-            margin: 0 0 30px;
+            gap: 15px;
+            margin: 0 0 28px;
         }
 
         .content-heading h1 {
-            font-size: clamp(28px, 2.5vw, 40px);
+            font-size: clamp(25px, 3vw, 34px);
             font-weight: 700;
         }
 
         .pagination {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .page-number {
-            width: 43px;
-            height: 42px;
+            width: 42px;
+            height: 40px;
             border: 1px solid #c8c8d0;
             border-radius: 10px;
             background: #fff;
             color: #080808;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            transition: background .2s ease, color .2s ease;
         }
 
         .page-number.active {
@@ -155,61 +160,61 @@
         .items-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px 18px;
+            gap: 20px;
             align-items: stretch;
         }
 
         .item-card {
             min-width: 0;
-            min-height: 190px;
-            padding: 20px;
+            min-height: 175px;
+            padding: 18px;
             display: grid;
-            grid-template-columns: 115px minmax(0, 1fr);
-            gap: 18px;
+            grid-template-columns: 105px minmax(0, 1fr);
+            gap: 16px;
             align-items: center;
             background: #fff;
-            border-radius: 9px;
-            box-shadow: 0 2px 7px rgba(0, 0, 0, .22);
+            border-radius: 10px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, .18);
         }
 
         .item-image {
             display: block;
-            width: 115px;
-            height: 115px;
+            width: 105px;
+            height: 105px;
             object-fit: contain;
-            border-radius: 18px;
+            border-radius: 16px;
         }
 
         .item-info {
             min-width: 0;
-            min-height: 145px;
+            min-height: 130px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
         }
 
         .item-info h2 {
-            margin-bottom: 9px;
-            font-size: 19px;
+            margin-bottom: 8px;
+            font-size: 17px;
             line-height: 1.3;
             overflow-wrap: anywhere;
         }
 
         .item-location {
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.45;
             overflow-wrap: anywhere;
         }
 
         .item-bottom {
             width: 100%;
             margin-top: auto;
-            padding-top: 15px;
+            padding-top: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .item-date {
@@ -221,9 +226,9 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            padding: 9px 13px;
+            padding: 8px 11px;
             border: none;
-            border-radius: 10px;
+            border-radius: 9px;
             background: #233f9e;
             color: white;
             font-size: 12px;
@@ -238,35 +243,31 @@
             background: #17317f;
         }
 
-        .item-card[hidden] {
-            display: none !important;
-        }
-
         /* PANEL TIPS */
         .tips {
             min-width: 0;
-            padding: 22px 18px;
+            padding: 20px 16px;
             background: #fff;
-            border-radius: 9px;
-            box-shadow: 0 2px 7px rgba(0, 0, 0, .2);
-            font-size: 13px;
-            line-height: 1.55;
+            border-radius: 10px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, .18);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 5px;
         }
 
         .tips h2 {
-            font-size: 16px;
+            font-size: 14px;
             line-height: 1.4;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             text-align: center;
         }
 
         .tips ol {
-            padding-left: 19px;
+            padding-left: 18px;
         }
 
         .tips li {
-            padding-left: 2px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             overflow-wrap: anywhere;
         }
 
@@ -274,14 +275,10 @@
             margin-bottom: 0;
         }
 
-        /* TABLET */
-        @media (max-width: 1150px) {
-            .page {
-                padding: 35px 3%;
-            }
-
+        /* LAPTOP KECIL */
+        @media (max-width: 1100px) {
             .content-layout {
-                grid-template-columns: minmax(0, 1fr) 220px;
+                grid-template-columns: minmax(0, 1fr) 200px;
                 gap: 20px;
             }
 
@@ -291,47 +288,72 @@
             }
 
             .item-card {
-                grid-template-columns: 115px minmax(0, 1fr);
+                min-height: 160px;
             }
         }
 
-        /* TABLET KECIL DAN HP */
-        @media (max-width: 760px) {
+        /* TABLET */
+        @media (max-width: 800px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .item-card {
+                grid-template-columns: 90px minmax(0, 1fr);
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .item-image {
+                width: 90px;
+                height: 90px;
+            }
+
+            .item-info {
+                min-height: 120px;
+            }
+
+            .tips {
+                margin-top: 5px;
+            }
+        }
+
+        /* HP */
+        @media (max-width: 550px) {
             .header {
-                min-height: 100px;
-                padding: 10px 5%;
+                min-height: 80px;
+                padding: 8px 5%;
             }
 
             .logo {
-                width: 190px;
-                height: 78px;
+                width: 145px;
+                height: 65px;
             }
 
             .exit-btn {
-                padding: 8px 15px;
-                font-size: 16px;
-                border-width: 2px;
+                padding: 7px 15px;
+                font-size: 15px;
             }
 
             .page {
-                padding: 27px 5% 40px;
+                padding: 25px 5% 35px;
             }
 
             .report-action {
-                margin-bottom: 28px;
+                margin-bottom: 25px;
             }
 
             .report-button {
                 width: 100%;
-                min-height: 48px;
-                padding: 12px 15px;
-                border-radius: 12px;
-                font-size: 16px;
-            }
-
-            .content-layout {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 25px;
+                min-height: 45px;
+                font-size: 15px;
+                padding: 10px 15px;
             }
 
             .content-heading {
@@ -339,32 +361,44 @@
             }
 
             .content-heading h1 {
-                font-size: 29px;
+                font-size: 26px;
+            }
+
+            .pagination {
+                gap: 7px;
+            }
+
+            .page-number {
+                width: 36px;
+                height: 35px;
+                font-size: 14px;
             }
 
             .items-grid {
                 grid-template-columns: 1fr;
-                gap: 16px;
+                gap: 15px;
             }
 
             .item-card {
-                min-height: 155px;
-                padding: 15px;
-                grid-template-columns: 95px minmax(0, 1fr);
-                gap: 14px;
+                grid-template-columns: 90px minmax(0, 1fr);
+                min-height: 145px;
+                padding: 13px;
+                gap: 12px;
             }
 
             .item-image {
-                width: 95px;
-                height: 95px;
+                width: 90px;
+                height: 90px;
+                border-radius: 13px;
             }
 
             .item-info {
-                min-height: 125px;
+                min-height: 115px;
             }
 
             .item-info h2 {
-                font-size: 17px;
+                font-size: 16px;
+                margin-bottom: 6px;
             }
 
             .item-location {
@@ -376,20 +410,25 @@
             }
 
             .detail-button {
-                padding: 8px 10px;
+                padding: 7px 9px;
                 font-size: 11px;
             }
 
             .tips {
-                padding: 20px;
+                padding: 17px 15px;
+                font-size: 12px;
+            }
+
+            .tips h2 {
                 font-size: 13px;
             }
         }
 
+        /* HP KECIL */
         @media (max-width: 380px) {
             .logo {
-                width: 150px;
-                height: 65px;
+                width: 130px;
+                height: 60px;
             }
 
             .exit-btn {
@@ -409,7 +448,7 @@
             }
 
             .item-info {
-                min-height: 135px;
+                min-height: 125px;
             }
 
             .item-bottom {
@@ -436,8 +475,8 @@
         }
 
         .modal-box {
-            width: min(600px, 100%);
-            padding: 38px 24px;
+            width: min(450px, 100%);
+            padding: 28px 20px;
             background: #fff;
             border-radius: 15px;
             text-align: center;
@@ -445,8 +484,8 @@
         }
 
         .modal-box h2 {
-            margin-bottom: 28px;
-            font-size: clamp(21px, 4vw, 30px);
+            margin-bottom: 22px;
+            font-size: 20px;
             font-weight: 400;
             line-height: 1.5;
         }
@@ -456,16 +495,16 @@
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 12px;
         }
 
         .modal-button {
-            min-width: 105px;
-            padding: 11px 25px;
+            min-width: 90px;
+            padding: 10px 22px;
             border: 0;
-            border-radius: 12px;
+            border-radius: 10px;
             color: #fff;
-            font-size: 20px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -476,6 +515,10 @@
 
         .modal-no {
             background: #c00;
+        }
+
+        .modal-button:hover {
+            opacity: .85;
         }
     </style>
 </head>
@@ -513,7 +556,7 @@
                 <div class="content-heading">
                     <h1>Barang Ditemukan</h1>
 
-                    <@if ($laporan->lastPage() > 1)
+                    @if ($laporan->lastPage() > 1)
                         <nav class="pagination" aria-label="Navigasi halaman">
                             @for ($page = 1; $page <= $laporan->lastPage(); $page++)
                                 <a
@@ -527,64 +570,67 @@
                     @endif
                 </div>
 
-                
+                <div class="items-grid" id="itemsGrid">
 
-<div class="items-grid" id="itemsGrid">
+                    @forelse ($laporan as $item)
+                        @php
+                            $foto = $item->foto->first();
+                        @endphp
 
-    @forelse ($laporan as $item)
-        @php
-            $foto = $item->foto->first();
-        @endphp
+                        <article class="item-card">
+                            <img
+                                class="item-image"
+                                src="{{ $foto ? asset('storage/' . $foto->url_foto) : asset('images/logo-temubarang.png') }}"
+                                alt="{{ $item->nama_barang }}"
+                            >
 
-        <article class="item-card">
-            <img
-                class="item-image"
-                src="{{ $foto ? asset('storage/' . $foto->url_foto) : asset('images/logo-temubarang.png') }}"
-                alt="{{ $item->nama_barang }}"
-            >
+                            <div class="item-info">
+                                <h2>{{ $item->nama_barang }}</h2>
 
-            <div class="item-info">
-                <h2>{{ $item->nama_barang }}</h2>
+                                <p class="item-location">
+                                    {{ $item->lokasi_kejadian ?? 'Lokasi belum dicantumkan' }}
+                                </p>
 
-                <p class="item-location">
-                    {{ $item->lokasi_kejadian ?? 'Lokasi belum dicantumkan' }}
-                </p>
+                                <div class="item-bottom">
+                                    <span class="item-date">
+                                        {{ \Carbon\Carbon::parse($item->tanggal_kejadian)->translatedFormat('j F Y') }}
+                                    </span>
 
-                <div class="item-bottom">
-                    <span class="item-date">
-                        {{ \Carbon\Carbon::parse($item->tanggal_kejadian)->translatedFormat('j F Y') }}
-                    </span>
+                                    <a href="#" class="detail-button">Lihat Detail</a>
+                                </div>
+                            </div>
+                        </article>
 
-                    <a href="#" class="detail-button">Lihat Detail</a>
+                    @empty
+                        <p style="grid-column:1/-1; text-align:center; padding:35px; background:white; border-radius:10px;">
+                            Belum ada laporan barang ditemukan yang dipublikasikan.
+                        </p>
+                    @endforelse
+
                 </div>
-            </div>
-        </article>
-    @empty
-        <p style="grid-column: 1 / -1; text-align: center; padding: 35px;">
-            Belum ada laporan barang ditemukan yang dipublikasikan.
-        </p>
-    @endforelse
-
-</div>
 
             </section>
 
             <aside class="tips">
                 <h2>Tips Aman Menyimpan Barang</h2>
+
                 <ol>
                     <li>
                         Gunakan label nama. Tempelkan nama atau kontak pada
                         barang penting seperti laptop, botol minum, atau buku.
                     </li>
+
                     <li>
                         Simpan barang di tempat yang aman. Hindari
                         meninggalkan barang di tempat umum tanpa pengawasan.
                     </li>
+
                     <li>
                         Periksa barang sebelum meninggalkan lokasi.
                         Pastikan semua barang sudah dibawa sebelum keluar
                         dari kelas, perpustakaan, atau kantin.
                     </li>
+
                     <li>
                         Gunakan tas dengan resleting atau pengaman.
                         Tas yang tertutup dapat membantu mencegah barang
@@ -630,40 +676,7 @@
     </div>
 
     <script>
-        
-const pageButtons = document.querySelectorAll('.page-number');
-const itemCards = document.querySelectorAll('.item-card');
-const itemsPerPage = 4;
-
-function tampilkanHalaman(page) {
-    const totalHalaman = Math.max(
-        1,
-        Math.ceil(itemCards.length / itemsPerPage)
-    );
-
-    page = Math.min(Math.max(1, Number(page)), totalHalaman);
-
-    itemCards.forEach((card, index) => {
-        const halamanKartu = Math.floor(index / itemsPerPage) + 1;
-        card.hidden = halamanKartu !== page;
-    });
-
-    pageButtons.forEach((button) => {
-        const active = Number(button.dataset.page) === page;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-current', active ? 'page' : 'false');
-    });
-}
-
-pageButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        tampilkanHalaman(button.dataset.page);
-    });
-});
-
-tampilkanHalaman(1);
-
-        // Modal Keluar.
+        // MODAL KELUAR
         const modalKeluar = document.getElementById('modalKeluar');
 
         function bukaModalKeluar() {
@@ -674,12 +687,14 @@ tampilkanHalaman(1);
             modalKeluar.classList.remove('show');
         }
 
+        // Tutup modal jika klik bagian luar
         modalKeluar.addEventListener('click', function (event) {
             if (event.target === modalKeluar) {
                 tutupModalKeluar();
             }
         });
 
+        // Tutup modal dengan tombol Escape
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
                 tutupModalKeluar();

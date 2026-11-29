@@ -21,9 +21,9 @@
 
         /* HEADER */
         .header {
-            height: 170px;
+            min-height: 100px;
             width: 100%;
-            padding: 20px 4%;
+            padding: 12px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -32,19 +32,19 @@
         }
 
         .logo {
-            width: 280px;
-            height: 130px;
+            width: 190px;
+            height: 80px;
             object-fit: contain;
             object-position: left center;
         }
 
         .logout {
-            padding: 8px 26px;
-            border: 3px solid #dce4f5;
+            padding: 9px 24px;
+            border: 2px solid #dce4f5;
             border-radius: 35px;
             background: rgba(255, 255, 255, .18);
             color: white;
-            font-size: 28px;
+            font-size: 18px;
             cursor: pointer;
             transition: background .2s ease;
         }
@@ -55,27 +55,29 @@
 
         /* LAYOUT UTAMA */
         .page {
-            padding: 52px 4% 45px;
+            width: 100%;
+            max-width: 1500px;
+            margin: auto;
+            padding: 35px 5% 45px;
         }
 
         .report-action {
             display: flex;
             justify-content: flex-end;
-            margin: 0 8.5% 56px 0;
+            margin: 0 0 35px;
         }
 
         .report-button {
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            min-width: 350px;
-            min-height: 59px;
-            padding: 14px 24px;
-            border-radius: 20px;
+            min-height: 48px;
+            padding: 12px 25px;
+            border-radius: 14px;
             background: #233f9e;
             color: white;
             text-decoration: none;
-            font-size: 23px;
+            font-size: 17px;
             font-weight: 700;
             transition: background .2s ease, transform .2s ease;
         }
@@ -87,9 +89,13 @@
 
         .content-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 230px;
-            gap: 42px;
+            grid-template-columns: minmax(0, 1fr) 220px;
+            gap: 28px;
             align-items: start;
+        }
+
+        .lost-content {
+            min-width: 0;
         }
 
         /* JUDUL DAN PAGINATION */
@@ -97,31 +103,37 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            margin: 0 0 48px 8px;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 0 0 28px;
         }
 
         .content-heading h1 {
-            font-size: 40px;
+            font-size: clamp(25px, 3vw, 34px);
             font-weight: 700;
         }
 
         .pagination {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .page-number {
-            width: 51px;
-            height: 45px;
+            width: 42px;
+            height: 40px;
             border: 1px solid #c8c8d0;
-            border-radius: 12px;
+            border-radius: 10px;
             background: #fff;
             color: #080808;
-            font-size: 21px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
             transition: background .2s ease, color .2s ease;
         }
 
@@ -139,46 +151,47 @@
         .items-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 36px 20px;
+            gap: 20px;
             transition: opacity .18s ease;
         }
 
         .item-card {
             min-width: 0;
-            min-height: 214px;
-            padding: 25px 22px;
+            min-height: 175px;
+            padding: 18px;
             display: grid;
-            grid-template-columns: 138px minmax(0, 1fr);
-            gap: 22px;
+            grid-template-columns: 105px minmax(0, 1fr);
+            gap: 16px;
             align-items: center;
             background: #fff;
-            border-radius: 7px;
-            box-shadow: 0 1px 8px rgba(0, 0, 0, .4);
+            border-radius: 10px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, .18);
         }
 
         .item-image {
-            width: 138px;
-            height: 138px;
+            width: 105px;
+            height: 105px;
             object-fit: contain;
-            border-radius: 24px;
+            border-radius: 16px;
         }
 
         .item-info {
             min-width: 0;
-            height: 100%;
+            min-height: 130px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
         }
 
         .item-info h2 {
-            margin-bottom: 10px;
-            font-size: 21px;
-            line-height: 1.2;
+            margin-bottom: 8px;
+            font-size: 17px;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
         }
 
         .item-location {
-            font-size: 14px;
+            font-size: 13px;
             line-height: 1.45;
             overflow-wrap: anywhere;
         }
@@ -186,25 +199,25 @@
         .item-bottom {
             width: 100%;
             margin-top: auto;
-            padding-top: 16px;
+            padding-top: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 8px;
         }
 
         .item-date {
-            font-size: 13px;
-            white-space: nowrap;
+            font-size: 12px;
         }
 
         .detail-button {
-            padding: 9px 14px;
+            padding: 8px 11px;
             border: none;
-            border-radius: 11px;
+            border-radius: 9px;
             background: #233f9e;
             color: white;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
@@ -218,18 +231,18 @@
 
         /* PANEL TIPS */
         .tips {
-            padding: 22px 16px;
+            padding: 20px 16px;
             background: #fff;
-            border-radius: 7px;
-            box-shadow: 0 1px 8px rgba(0, 0, 0, .35);
-            font-size: 13px;
-            line-height: 1.35;
-            margin-top: 22px;
+            border-radius: 10px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, .18);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 5px;
         }
 
         .tips h2 {
-            font-size: 13px;
-            margin-bottom: 20px;
+            font-size: 14px;
+            margin-bottom: 16px;
             text-align: center;
         }
 
@@ -238,145 +251,143 @@
         }
 
         .tips li {
-            padding-left: 2px;
-            margin-bottom: 17px;
+            margin-bottom: 14px;
         }
 
         .tips li:last-child {
             margin-bottom: 0;
         }
 
-        /* ANIMASI RINGAN */
+        /* ANIMASI */
         .items-grid.changing {
             opacity: .35;
         }
 
-        /* TABLET */
+        /* TABLET / LAPTOP KECIL */
         @media (max-width: 1100px) {
-            .header {
-                height: 140px;
-            }
-
-            .logo {
-                width: 230px;
-                height: 110px;
-            }
-
             .content-layout {
                 grid-template-columns: minmax(0, 1fr) 200px;
-                gap: 24px;
+                gap: 20px;
             }
 
             .items-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .report-action {
-                margin-right: 0;
-                margin-bottom: 35px;
-            }
-
-            .content-heading {
-                margin-bottom: 30px;
             }
 
             .item-card {
-                min-height: 190px;
+                min-height: 160px;
+            }
+        }
+
+        /* TABLET */
+        @media (max-width: 800px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .tips {
+                margin-top: 5px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .item-card {
+                grid-template-columns: 90px minmax(0, 1fr);
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .item-image {
+                width: 90px;
+                height: 90px;
+            }
+
+            .item-info {
+                min-height: 120px;
             }
         }
 
         /* HP */
-        @media (max-width: 650px) {
+        @media (max-width: 550px) {
             .header {
-                height: 100px;
-                padding: 10px 5%;
+                min-height: 80px;
+                padding: 8px 5%;
             }
 
             .logo {
-                width: 165px;
-                height: 80px;
+                width: 145px;
+                height: 65px;
             }
 
             .logout {
-                padding: 7px 13px;
-                font-size: 16px;
-                border-width: 2px;
+                padding: 7px 15px;
+                font-size: 15px;
             }
 
             .page {
-                padding: 28px 5%;
+                padding: 25px 5% 35px;
             }
 
             .report-action {
-                margin-bottom: 35px;
+                margin-bottom: 25px;
             }
 
             .report-button {
-                min-width: 0;
                 width: 100%;
-                min-height: 48px;
-                border-radius: 13px;
-                font-size: 17px;
-            }
-
-            .content-layout {
-                grid-template-columns: 1fr;
-                gap: 28px;
+                min-height: 45px;
+                font-size: 15px;
+                padding: 10px 15px;
             }
 
             .content-heading {
-                margin: 0 0 25px;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 18px;
+                margin-bottom: 22px;
             }
 
             .content-heading h1 {
-                font-size: 30px;
+                font-size: 26px;
             }
 
             .pagination {
-                gap: 10px;
+                gap: 7px;
             }
 
             .page-number {
-                width: 42px;
-                height: 40px;
-                font-size: 17px;
-                border-radius: 9px;
+                width: 36px;
+                height: 35px;
+                font-size: 14px;
             }
 
             .items-grid {
                 grid-template-columns: 1fr;
-                gap: 18px;
+                gap: 15px;
             }
 
             .item-card {
-                grid-template-columns: 100px minmax(0, 1fr);
-                gap: 15px;
-                min-height: 160px;
-                padding: 16px 13px;
+                grid-template-columns: 90px minmax(0, 1fr);
+                min-height: 145px;
+                padding: 13px;
+                gap: 12px;
             }
 
             .item-image {
-                width: 100px;
-                height: 100px;
-                border-radius: 18px;
+                width: 90px;
+                height: 90px;
+                border-radius: 13px;
+            }
+
+            .item-info {
+                min-height: 115px;
             }
 
             .item-info h2 {
-                font-size: 18px;
-                margin-bottom: 7px;
+                font-size: 16px;
+                margin-bottom: 6px;
             }
 
             .item-location {
-                font-size: 13px;
-            }
-
-            .item-bottom {
-                flex-wrap: wrap;
-                padding-top: 12px;
+                font-size: 12px;
             }
 
             .item-date {
@@ -384,13 +395,38 @@
             }
 
             .detail-button {
-                padding: 8px 10px;
+                padding: 7px 9px;
                 font-size: 11px;
             }
 
             .tips {
-                margin-top: 0;
+                padding: 17px 15px;
+                font-size: 12px;
             }
+
+            .tips h2 {
+                font-size: 13px;
+            }
+        }
+
+        /* MODAL KELUAR */
+        #modalKeluar > div {
+            width: min(450px, 90%);
+            padding: 28px 20px;
+            border-radius: 15px;
+        }
+
+        #modalKeluar h2 {
+            font-size: 20px !important;
+            margin-bottom: 22px !important;
+            line-height: 1.5;
+        }
+
+        #modalKeluar button {
+            padding: 10px 22px !important;
+            border-radius: 10px !important;
+            font-size: 16px !important;
+            margin: 5px !important;
         }
     </style>
 </head>
@@ -495,7 +531,7 @@
                         dari kelas, perpustakaan, atau kantin.
                     </li>
 
-                    <li>img
+                    <li>
                         Gunakan tas dengan resleting atau pengaman.
                         Tas yang tertutup dapat membantu mencegah barang
                         jatuh atau tertinggal.
@@ -537,5 +573,3 @@
 </form></div></div>
 </body>
 </html>
-
-

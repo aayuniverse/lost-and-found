@@ -73,10 +73,6 @@
                     membantu menemukan kembali barang yang hilang.
                 </p>
 
-                <div class="video-placeholder">
-                    <div class="play-button">▶</div>
-                    <span>Video pengenalan TEMUBARANG</span>
-                </div>
             </div>
 
             <div class="student-visual">

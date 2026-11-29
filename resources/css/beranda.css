@@ -1,691 +1,179 @@
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-:root {
-    --navy: #102c59;
-    --blue: #0874c9;
-    --blue-dark: #07559b;
-    --yellow: #ffdf35;
-    --text: #111827;
-    --white: #ffffff;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    background: #e9e8f1;
-    line-height: 1.5;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.navbar {
-    min-height: 110px;
-    padding: 15px 3%;
-    display: flex;
-    align-items: center;
-    background: linear-gradient(110deg, #203d94, #0d2c59);
-    border-bottom: 3px solid #2865a2;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: white;
-}
-
-.brand img {
-    width: 70px;
-    height: 70px;
-    object-fit: contain;
-}
-
-.brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-}
-
-.brand-text strong {
-    font-size: 23px;
-    letter-spacing: 2px;
-    line-height: 0.95;
-}
-
-.brand-text small {
-    margin-top: 6px;
-    color: var(--yellow);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-}
-
-/* Hero */
+/* =========================
+   HERO / HALAMAN UTAMA
+========================= */
 .hero {
-    padding: 48px 6% 65px;
+    position: relative;
+    padding: 30px 5%;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #1764a5,
+        #0875ca 55%,
+        #0a4f99
+    );
     color: white;
-    background: linear-gradient(120deg, #267bb4, #0875c9 65%, #07549b);
 }
 
-.hero-content {
-    min-height: 475px;
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1300px;
+    min-height: 390px;
+    margin: auto;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 35px;
 }
 
+.hero-copy {
+    max-width: 570px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #d6eaff;
+}
+
 .hero-copy h1 {
-    margin-bottom: 28px;
-    font-size: clamp(32px, 4.8vw, 49px);
+    margin-bottom: 18px;
+    font-size: clamp(30px, 2.8vw, 42px);
     line-height: 1.2;
     font-weight: 800;
-    text-shadow: 0 3px 3px #0003;
+}
+
+.hero-copy h1 span {
+    color: #ffcf08;
 }
 
 .hero-copy p {
-    max-width: 570px;
-    margin-bottom: 48px;
-    font-size: 17px;
-    line-height: 1.35;
-    text-align: justify;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    transition: 0.2s;
+    max-width: 510px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .btn-masuk {
-    min-width: 220px;
-    padding: 9px 28px;
-    border: 3px solid #d7e8ff;
-    border-radius: 24px;
-    background: #69a9e4;
-    color: #101820;
-    font-size: 30px;
+    min-width: 145px;
+    padding: 12px 25px;
+    background: #ffcf08;
+    color: #123566;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: 0.2s;
 }
 
 .btn-masuk:hover {
-    background: white;
+    background: #ffe15b;
+    transform: translateY(-2px);
 }
 
-.hero-logo {
-    width: min(100%, 390px);
-    min-height: 300px;
-    margin: auto;
-    padding: 25px;
+/* GAMBAR HERO */
+.hero-visual {
+    width: 100%;
+    min-height: 330px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
-    border: 2px solid #d7e8ff;
-    border-radius: 50%;
-    background: #ffffff25;
 }
 
-.hero-logo img {
+.hero-campus {
     width: 100%;
-    max-width: 320px;
-    max-height: 190px;
-    object-fit: contain;
-}
-
-.logo-fallback {
-    display: none;
-    flex-direction: column;
-    color: white;
-    font-size: 32px;
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: 2px;
-}
-
-.logo-fallback small {
-    margin-top: 10px;
-    color: var(--yellow);
-    font-size: 12px;
-    letter-spacing: 0;
-}
-
-.hero-logo:not(:has(img:not([style*="display: none"]))) .logo-fallback {
-    display: flex;
-}
-
-/* Pengenalan */
-.intro {
-    position: relative;
-    min-height: 500px;
-    padding: 48px 6% 0;
-    overflow: hidden;
-    background: linear-gradient(130deg, #8298d9, #536fb4);
-    color: white;
-}
-
-.intro-background {
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(#7187c955, #344c8c55),
-        url("../images/lost-found-bg.png");
-    background-size: cover;
+    height: 330px;
+    background-image: url("../images/lost-found-bg.png");
     background-position: center;
-    opacity: 0.75;
+    background-size: contain;
+    background-repeat: no-repeat;
 }
 
-.intro-content {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 25px;
-}
-
-.intro-copy h2 {
-    margin-bottom: 22px;
-    font-size: clamp(25px, 3vw, 34px);
-}
-
-.intro-copy p {
-    max-width: 560px;
-    font-size: 14px;
-}
-
-.video-placeholder {
-    width: min(100%, 390px);
-    aspect-ratio: 16 / 9;
-    margin-top: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    background: #050505;
-}
-
-.play-icon {
-    width: 70px;
-    height: 70px;
-    display: grid;
-    place-items: center;
-    border: 3px solid #777;
-    border-radius: 50%;
-    color: white;
-    font-size: 30px;
-}
-
-.video-placeholder small {
-    color: #ddd;
-    font-size: 11px;
-}
-
-.intro-visual {
-    min-height: 250px;
-    display: flex;
-    align-items: end;
-    justify-content: center;
-}
-
-.intro-visual img {
-    width: 100%;
-    max-height: 360px;
-    object-fit: contain;
-    object-position: bottom;
-}
-
-.search-promo {
-    position: relative;
-    z-index: 2;
-    min-height: 150px;
-    margin: -5px -6% 0 42%;
-    padding: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    background: #a7c9f1;
-    color: #10233c;
-}
-
-.search-promo h3 {
-    margin-bottom: 10px;
-    font-size: 23px;
-}
-
-.search-promo p {
-    max-width: 400px;
-    font-size: 14px;
-}
-
-.btn-cari {
-    flex-shrink: 0;
-    padding: 11px 22px;
-    border-radius: 20px;
-    background: #0644bb;
-    color: white;
-}
-
-.btn-cari:hover {
-    background: #082f7e;
-}
-
-/* Barang terbaru */
-.latest {
-    padding: 12px 28px 42px;
-    background: #e9e8f1;
-}
-
-.latest-heading {
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.latest-heading h2 {
-    font-size: 25px;
-}
-
-.arrow-link {
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border: 2px solid #444;
-    border-radius: 50%;
-    font-size: 27px;
-}
-
-
-.items-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.item-card {
-    min-width: 0;
-    min-height: 190px;
-    padding: 18px;
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    border: 1px solid #c9c9d2;
-    border-radius: 8px;
-    background: white;
-    box-shadow: 0 2px 5px #0002;
-}
-
-.item-image {
-    width: 138px;
-    height: 138px;
-    flex-shrink: 0;
-    display: block;
-    object-fit: contain;
-    border-radius: 8px;
-    background: #fff;
-}
-
-.item-info {
-    position: relative;
-    min-width: 0;
-    min-height: 138px;
-    flex: 1;
-    padding-bottom: 35px;
-}
-
-.item-info h2 {
-    margin: 0 0 10px;
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.item-info p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.item-bottom {
+/* DEKORASI */
+.hero-decoration {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    border-radius: 50%;
+    pointer-events: none;
 }
 
-.item-date {
-    font-size: 13px;
+.circle-one {
+    width: 260px;
+    height: 260px;
+    top: -120px;
+    right: -80px;
+    background: #ffffff10;
 }
 
-.detail-button {
-    display: inline-block;
-    flex-shrink: 0;
-    padding: 9px 15px;
-    border-radius: 10px;
-    background: #2945ad;
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
+.circle-two {
+    width: 180px;
+    height: 180px;
+    bottom: -100px;
+    left: -60px;
+    background: #ffffff10;
 }
 
-@media (max-width: 768px) {
-    .items-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .item-card {
-        gap: 14px;
-        padding: 14px;
-    }
-
-    .item-image {
-        width: 100px;
-        height: 100px;
-    }
-
-    .item-info {
-        min-height: 100px;
-    }
-
-    .item-info h2 {
-        font-size: 16px;
-    }
-
-    .item-date {
-        font-size: 11px;
-    }
-}
-
-.detail-link {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    padding: 5px 8px;
-    border-radius: 6px;
-    background: #203d94;
-    color: white;
-    font-size: 8px;
-    font-weight: bold;
-}
-
-.footer {
-    min-height: 100px;
-    padding: 35px 20px;
-    background: linear-gradient(110deg, #203d94, #0d2c59);
-    color: white;
-    text-align: center;
-    font-size: 13px;
-}
-
-/* Responsif */
-@media (max-width: 760px) {
-    .navbar {
-        min-height: 85px;
-    }
-
-    .brand img {
-        width: 55px;
-        height: 55px;
-    }
-
-    .brand-text strong {
-        font-size: 19px;
-    }
-
-    .hero {
-        padding: 40px 6%;
-    }
-
-    .hero-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
+/* LAPTOP KECIL */
+@media (max-width: 1000px) {
+    .hero-inner {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 20px;
+        min-height: 350px;
     }
 
     .hero-copy h1 {
-        font-size: 36px;
+        font-size: 34px;
+    }
+
+    .hero-campus {
+        height: 270px;
+    }
+}
+
+/* TABLET & HP */
+@media (max-width: 760px) {
+    .hero {
+        padding: 35px 6%;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        min-height: unset;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(29px, 7vw, 38px);
     }
 
     .hero-copy p {
-        margin-bottom: 28px;
+        font-size: 13px;
     }
 
-    .hero-logo {
-        width: min(100%, 320px);
-        min-height: 230px;
+    .hero-visual {
+        min-height: 220px;
     }
 
-    .intro-content {
-        grid-template-columns: 1fr;
-    }
-
-    .intro-visual {
-        min-height: 120px;
-    }
-
-    .search-promo {
-        margin: 20px -6% 0;
-    }
-
-    .item-list {
-        grid-template-columns: 1fr;
-    }
-
-    .item-card {
-        min-height: 120px;
-    }
-}
-
-@media (max-width: 420px) {
-    .hero-copy h1 {
-        font-size: 30px;
-    }
-
-    .btn-masuk {
-        min-width: 180px;
-        font-size: 25px;
-    }
-
-    .search-promo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .latest {
-        padding-right: 15px;
-        padding-left: 15px;
-    }
-}
-
-/* Memperbaiki posisi teks dan foto mahasiswa */
-.about-content,
-.tentang-content,
-.section-about-content {
-    align-items: center;
-    gap: 40px;
-}
-
-.about-content img,
-.tentang-content img,
-.section-about-content img {
-    position: relative;
-    z-index: 1;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-.about-content h2,
-.tentang-content h2,
-.section-about-content h2 {
-    position: relative;
-    z-index: 2;
-    overflow-wrap: normal;
-    word-break: normal;
-}
-
-
-
-/* FIX FINAL: KARTU BARANG TERBARU */
-
-.latest .item-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 20px;
-}
-
-.latest .item-grid .item-card {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    position: relative;
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    padding: 20px;
-    gap: 12px;
-    overflow: hidden;
-}
-
-/* Gambar selalu di atas dan ukurannya konsisten */
-.latest .item-grid .item-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 160px;
-    min-height: 160px;
-    flex: none;
-    padding: 12px;
-    box-sizing: border-box;
-    border-radius: 16px;
-    background: #eef5ff;
-    overflow: hidden;
-}
-
-.latest .item-grid .item-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-/* Nama barang tidak boleh terpotong per suku kata */
-.latest .item-grid .item-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    position: static;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    flex: 1;
-    padding: 0;
-    gap: 8px;
-}
-
-.latest .item-grid .item-info h3 {
-    display: block;
-    width: 100%;
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.45;
-    font-weight: 700;
-    overflow-wrap: break-word;
-    word-break: normal;
-    hyphens: none;
-}
-
-.latest .item-grid .item-category {
-    display: inline-block;
-    width: auto;
-    max-width: 100%;
-    margin: 0;
-    white-space: normal;
-}
-
-.latest .item-grid .item-info p {
-    margin: 0;
-    line-height: 1.5;
-}
-
-.latest .item-grid .item-info small {
-    display: block;
-    position: static;
-    margin-top: 2px;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-/* Tombol berada di bawah informasi barang */
-.latest .item-grid .btn-detail {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    align-self: flex-start;
-    position: static;
-    width: auto;
-    max-width: 100%;
-    min-height: 40px;
-    margin: 4px 0 0;
-    padding: 10px 16px;
-    box-sizing: border-box;
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-/* Tablet */
-@media (max-width: 1000px) {
-    .latest .item-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .latest .item-grid .item-image {
-        height: 150px;
-        min-height: 150px;
+    .hero-campus {
+        height: 240px;
     }
 }
 
 /* HP */
-@media (max-width: 520px) {
-    .latest .item-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+@media (max-width: 480px) {
+    .hero-copy h1 {
+        font-size: 29px;
     }
 
-    .latest .item-grid .item-card {
-        padding: 16px;
+    .hero-campus {
+        height: 200px;
     }
 
-    .latest .item-grid .item-image {
-        height: 180px;
-        min-height: 180px;
-    }
-
-    .latest .item-grid .item-info h3 {
-        font-size: 17px;
+    .btn-masuk {
+        min-width: 130px;
+        font-size: 15px;
     }
 }
