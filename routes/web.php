@@ -11,9 +11,20 @@ use App\Models\Laporan;
 | Beranda publik
 |--------------------------------------------------------------------------
 */
+
 Route::get('/', function () {
-    return view('beranda');
+    $laporan = \App\Models\Laporan::with('foto')
+        ->where('status', 'Dipublikasikan')
+        ->latest()
+        ->take(4)
+        ->get();
+
+    return view('beranda', compact('laporan'));
 })->name('home');
+
+Route::get('/barang/{id}', [LaporanController::class, 'show'])
+    ->whereNumber('id')
+    ->name('barang.detail');
 
 /*
 |--------------------------------------------------------------------------

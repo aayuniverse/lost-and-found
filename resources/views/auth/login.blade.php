@@ -252,48 +252,6 @@
             transform: translateY(-1px);
         }
 
-        /* PEMBATAS */
-        .divider {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 17px 0 12px;
-            color: white;
-            font-size: 11px;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: "";
-            height: 1px;
-            flex: 1;
-            background: rgba(255, 255, 255, .75);
-        }
-
-        /* GOOGLE */
-        .google-button {
-            min-height: 41px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            border: none;
-            border-radius: 6px;
-            background: var(--white);
-            color: #222;
-            font-family: inherit;
-            font-size: 11px;
-            text-decoration: none;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
-            cursor: pointer;
-        }
-
-        .google-button img {
-            width: 19px;
-            height: 19px;
-            object-fit: contain;
-        }
 
         /* DAFTAR */
         .register-text {
@@ -492,16 +450,6 @@
                 </a>
             </form>
 
-            <div class="divider">Atau</div>
-
-            <a href="#" class="google-button" onclick="event.preventDefault(); alert('Login Google belum dikonfigurasi.');">
-                <img
-                    src="{{ asset('images/google.png') }}"
-                    alt=""
-                    onerror="this.style.display='none';"
-                >
-                <span>Masuk dengan Google</span>
-            </a>
 
             <p class="register-text">
                 Belum punya akun?

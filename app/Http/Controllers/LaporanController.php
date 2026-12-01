@@ -127,6 +127,18 @@ class LaporanController extends Controller
     }
 
     /**
+     * Halaman detail laporan (publik, hanya yang sudah dipublikasikan).
+     */
+    public function show($id)
+    {
+        $laporan = Laporan::with('foto')
+            ->where('status', 'Dipublikasikan')
+            ->findOrFail($id);
+
+        return view('barang-detail', compact('laporan'));
+    }
+
+    /**
      * Menyetujui laporan oleh Tata Usaha.
      */
     public function setujui($id)

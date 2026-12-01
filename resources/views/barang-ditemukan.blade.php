@@ -596,7 +596,7 @@
                                         {{ \Carbon\Carbon::parse($item->tanggal_kejadian)->translatedFormat('j F Y') }}
                                     </span>
 
-                                    <a href="#" class="detail-button">Lihat Detail</a>
+                                    <a href="{{ route('barang.detail', $item->id_laporan) }}" class="detail-button">Lihat Detail</a>
                                 </div>
                             </div>
                         </article>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -24,40 +23,42 @@
 </header>
 
 <main>
-    
-<section class="hero">
-    <div class="hero-decoration circle-one"></div>
-    <div class="hero-decoration circle-two"></div>
 
-    <div class="hero-inner">
-        <div class="hero-copy">
-            <span class="eyebrow">CAMPUS LOST &amp; FOUND PLATFORM</span>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-decoration circle-one"></div>
+        <div class="hero-decoration circle-two"></div>
 
-            <h1>
-                Kehilangan barang<br>
-                di kampus?<br>
-                Temukan kembali<br>
-                di <span>TEMUBARANG</span>
-            </h1>
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <span class="eyebrow">CAMPUS LOST &amp; FOUND PLATFORM</span>
 
-            <p>
-                Platform campus lost &amp; found yang membantu mahasiswa
-                melaporkan barang hilang dan menemukan kembali barang
-                yang ditemukan di lingkungan kampus dengan lebih mudah
-                dan cepat.
-            </p>
+                <h1>
+                    Kehilangan barang<br>
+                    di kampus?<br>
+                    Temukan kembali<br>
+                    di <span>TEMUBARANG</span>
+                </h1>
 
-            <a href="{{ route('login') }}" class="btn btn-masuk">
-                Masuk
-            </a>
+                <p>
+                    Platform campus lost &amp; found yang membantu mahasiswa
+                    melaporkan barang hilang dan menemukan kembali barang
+                    yang ditemukan di lingkungan kampus dengan lebih mudah
+                    dan cepat.
+                </p>
+
+                <a href="{{ route('login') }}" class="btn btn-masuk">
+                    Masuk
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-campus"></div>
+            </div>
         </div>
+    </section>
 
-        <div class="hero-visual">
-            <div class="hero-campus"></div>
-        </div>
-    </div>
-</section>
-
+    <!-- ABOUT -->
     <section class="about">
         <div class="about-inner">
             <div class="about-description">
@@ -72,15 +73,22 @@
                     sederhana dan mudah digunakan, mahasiswa dapat saling
                     membantu menemukan kembali barang yang hilang.
                 </p>
-
             </div>
 
             <div class="student-visual">
                 <div class="student-glow"></div>
-                <img src="{{ asset('images/mahasiswa.png') }}" alt="Mahasiswa pengguna TEMUBARANG">
-                <p class="student-note">Satu langkah lebih dekat ke barangmu kembali!</p>
+
+                <img
+                    src="{{ asset('images/mahasiswa.png') }}"
+                    alt="Mahasiswa pengguna TEMUBARANG"
+                >
+
+                <p class="student-note">
+                    Satu langkah lebih dekat ke barangmu kembali!
+                </p>
             </div>
 
+            <!-- CTA -->
             <div class="about-cta">
                 <div class="cta-icon">✓</div>
 
@@ -99,78 +107,98 @@
         </div>
     </section>
 
+    <!-- BARANG TERBARU -->
     <section class="latest" id="barang-terbaru">
         <div class="latest-inner">
+
             <div class="latest-heading">
                 <div>
                     <span class="section-label">INFORMASI TERKINI</span>
                     <h2>Barang Terbaru</h2>
                     <div class="title-line"></div>
                 </div>
-
-                <a href="#barang-terbaru" class="arrow-button" aria-label="Lihat barang lainnya">→</a>
             </div>
 
-            <div class="item-grid">
-                <article class="item-card">
-                    <div class="item-image">
-                        <img src="{{ asset('images/kunci-motor.png') }}" alt="Kunci motor">
-                    </div>
-                    <div class="item-info">
-                        <h3>Kunci Motor</h3>
-                        <span class="item-category">Kunci</span>
-                        <p><span class="item-dot"></span> Hilang</p>
-                        <small>12 Maret 2026</small>
-                    </div>
-                    <a href="{{ url('/login') }}" class="btn-detail">Lihat Detail</a>
-                </article>
+            <!-- BARANG TERBARU DINAMIS -->
+@if ($laporan->count() > 0)
 
-                <article class="item-card">
-                    <div class="item-image">
-                        <img src="{{ asset('images/tas.png') }}" alt="Tas sekolah">
-                    </div>
-                    <div class="item-info">
-                        <h3>Tas Sekolah</h3>
-                        <span class="item-category">Tas</span>
-                        <p><span class="item-dot found"></span> Ditemukan</p>
-                        <small>10 Maret 2026</small>
-                    </div>
-                    <a href="{{ url('/login') }}" class="btn-detail">Lihat Detail</a>
-                </article>
+    <div class="latest-items">
+        @foreach ($laporan as $item)
+            @php
+                $foto = $item->foto->first();
+            @endphp
 
-                <article class="item-card">
-                    <div class="item-image">
-                        <img src="{{ asset('images/dompet.png') }}" alt="Dompet">
-                    </div>
-                    <div class="item-info">
-                        <h3>Dompet</h3>
-                        <span class="item-category">Dompet</span>
-                        <p><span class="item-dot found"></span> Ditemukan</p>
-                        <small>8 Maret 2026</small>
-                    </div>
-                    <a href="{{ url('/login') }}" class="btn-detail">Lihat Detail</a>
-                </article>
+            <a href="{{ route('barang.detail', $item->id_laporan) }}" class="latest-item-card">
 
-                <article class="item-card">
-                    <div class="item-image">
-                        <img src="{{ asset('images/lost-found-bg.png') }}" alt="Barang elektronik">
-                    </div>
-                    <div class="item-info">
-                        <h3>Barang Elektronik</h3>
-                        <span class="item-category">Elektronik</span>
-                        <p><span class="item-dot found"></span> Ditemukan</p>
-                        <small>5 Maret 2026</small>
-                    </div>
-                    <a href="{{ url('/login') }}" class="btn-detail">Lihat Detail</a>
-                </article>
-            </div>
+                <div class="latest-item-image">
+                    @if ($foto)
+                        <img
+                            src="{{ Str::startsWith($foto->url_foto, ['http://', 'https://']) ? $foto->url_foto : asset('storage/' . ltrim($foto->url_foto, '/')) }}"
+                            alt="{{ $item->nama_barang }}"
+                        >
+                    @else
+                        <img
+                            src="{{ asset('images/lost-found-bg.png') }}"
+                            alt="Foto barang"
+                        >
+                    @endif
+                </div>
+
+                <div class="latest-item-info">
+                    <span class="latest-item-type type-{{ strtolower($item->jenis_laporan) }}">
+                        {{ $item->jenis_laporan }}
+                    </span>
+
+                    <h3>{{ $item->nama_barang }}</h3>
+
+                    <p class="latest-item-location">
+                         {{ $item->lokasi_kejadian }}
+                    </p>
+
+                    <p class="latest-item-date">
+                        {{ $item->tanggal_kejadian?->format('d M Y') ?? '-' }}
+                    </p>
+                </div>
+
+                <span class="latest-item-btn">Lihat Detail</span>
+
+            </a>
+        @endforeach
+    </div>
+
+@else
+
+    <div class="empty-items">
+        <div class="empty-icon">
+            <img
+                src="{{ asset('images/lost-found-bg.png') }}"
+                alt=""
+            >
+        </div>
+
+        <h3>Belum Ada Barang Terbaru</h3>
+
+        <p>
+            Laporan barang yang telah dipublikasikan akan muncul di sini.
+        </p>
+    </div>
+
+@endif
+
         </div>
     </section>
+
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
-    <p><strong>TEMUBARANG</strong> — Campus Lost &amp; Found Platform</p>
-    <span>Membantu menemukan kembali barang yang berarti.</span>
+    <p>
+        <strong>TEMUBARANG</strong> — Campus Lost &amp; Found Platform
+    </p>
+
+    <span>
+        Membantu menemukan kembali barang yang berarti.
+    </span>
 </footer>
 
 </body>

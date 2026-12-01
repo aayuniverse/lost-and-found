@@ -1,9 +1,10 @@
 /* =========================
    HERO / HALAMAN UTAMA
 ========================= */
+
 .hero {
     position: relative;
-    padding: 30px 5%;
+    padding: 45px 6%;
     overflow: hidden;
     background: linear-gradient(
         120deg,
@@ -18,22 +19,24 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 1300px;
-    min-height: 390px;
+    max-width: 1250px;
+    min-height: 420px;
     margin: auto;
+
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    gap: 35px;
+    gap: 45px;
 }
 
 .hero-copy {
-    max-width: 570px;
+    max-width: 600px;
 }
 
 .eyebrow {
     display: inline-block;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.8px;
@@ -41,8 +44,9 @@
 }
 
 .hero-copy h1 {
-    margin-bottom: 18px;
-    font-size: clamp(30px, 2.8vw, 42px);
+    margin: 0 0 20px;
+
+    font-size: clamp(34px, 3.5vw, 48px);
     line-height: 1.2;
     font-weight: 800;
 }
@@ -52,33 +56,51 @@
 }
 
 .hero-copy p {
-    max-width: 510px;
-    margin-bottom: 24px;
+    max-width: 520px;
+    margin: 0 0 28px;
+
     font-size: 14px;
     line-height: 1.8;
+    color: #f1f7ff;
 }
 
+/* BUTTON MASUK */
+
 .btn-masuk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     min-width: 145px;
-    padding: 12px 25px;
+    padding: 13px 26px;
+
     background: #ffcf08;
     color: #123566;
+
     border: none;
     border-radius: 9px;
-    font-size: 16px;
+
+    font-size: 15px;
     font-weight: 700;
-    transition: 0.2s;
+    text-decoration: none;
+
+    transition: all 0.25s ease;
 }
 
 .btn-masuk:hover {
     background: #ffe15b;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
 }
 
-/* GAMBAR HERO */
+/* =========================
+   GAMBAR HERO
+========================= */
+
 .hero-visual {
     width: 100%;
-    min-height: 330px;
+    min-height: 350px;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -86,14 +108,18 @@
 
 .hero-campus {
     width: 100%;
-    height: 330px;
+    height: 350px;
+
     background-image: url("../images/lost-found-bg.png");
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
 }
 
-/* DEKORASI */
+/* =========================
+   DEKORASI HERO
+========================= */
+
 .hero-decoration {
     position: absolute;
     border-radius: 50%;
@@ -101,39 +127,57 @@
 }
 
 .circle-one {
-    width: 260px;
-    height: 260px;
-    top: -120px;
-    right: -80px;
+    width: 280px;
+    height: 280px;
+
+    top: -130px;
+    right: -90px;
+
     background: #ffffff10;
 }
 
 .circle-two {
-    width: 180px;
-    height: 180px;
-    bottom: -100px;
-    left: -60px;
+    width: 200px;
+    height: 200px;
+
+    bottom: -110px;
+    left: -70px;
+
     background: #ffffff10;
 }
 
-/* LAPTOP KECIL */
-@media (max-width: 1000px) {
+/* =========================
+   LAPTOP KECIL
+========================= */
+
+@media (max-width: 1024px) {
+    .hero {
+        padding: 40px 5%;
+    }
+
     .hero-inner {
-        grid-template-columns: 1fr 0.85fr;
-        gap: 20px;
-        min-height: 350px;
+        min-height: 380px;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 25px;
     }
 
     .hero-copy h1 {
-        font-size: 34px;
+        font-size: clamp(32px, 4vw, 40px);
+    }
+
+    .hero-visual {
+        min-height: 300px;
     }
 
     .hero-campus {
-        height: 270px;
+        height: 300px;
     }
 }
 
-/* TABLET & HP */
+/* =========================
+   TABLET
+========================= */
+
 @media (max-width: 760px) {
     .hero {
         padding: 35px 6%;
@@ -141,39 +185,77 @@
 
     .hero-inner {
         grid-template-columns: 1fr;
-        gap: 15px;
         min-height: unset;
+        gap: 15px;
+    }
+
+    .hero-copy {
+        max-width: 100%;
     }
 
     .hero-copy h1 {
-        font-size: clamp(29px, 7vw, 38px);
+        font-size: clamp(32px, 6vw, 40px);
     }
 
     .hero-copy p {
         font-size: 13px;
+        line-height: 1.75;
     }
 
     .hero-visual {
-        min-height: 220px;
+        min-height: 240px;
     }
 
     .hero-campus {
-        height: 240px;
+        height: 250px;
+    }
+
+    .circle-one {
+        width: 200px;
+        height: 200px;
+    }
+
+    .circle-two {
+        width: 140px;
+        height: 140px;
     }
 }
 
-/* HP */
+/* =========================
+   HP
+========================= */
+
 @media (max-width: 480px) {
+    .hero {
+        padding: 30px 6%;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+    }
+
     .hero-copy h1 {
-        font-size: 29px;
+        font-size: 30px;
+        line-height: 1.22;
+    }
+
+    .hero-copy p {
+        font-size: 12.5px;
+    }
+
+    .btn-masuk {
+        min-width: 125px;
+        padding: 11px 22px;
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        min-height: 190px;
     }
 
     .hero-campus {
         height: 200px;
     }
-
-    .btn-masuk {
-        min-width: 130px;
-        font-size: 15px;
-    }
 }
+

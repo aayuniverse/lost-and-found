@@ -34,6 +34,7 @@ class Laporan extends Model
         ];
     }
 
+    
     public function pelapor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user', 'id');
