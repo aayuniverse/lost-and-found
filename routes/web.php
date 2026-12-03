@@ -13,8 +13,8 @@ use App\Models\Laporan;
 */
 
 Route::get('/', function () {
-    $laporan = \App\Models\Laporan::with('foto')
-        ->where('status', 'Dipublikasikan')
+    $laporan = Laporan::with('foto')
+        ->whereIn('status', ['Dipublikasikan', 'Selesai'])
         ->latest()
         ->take(4)
         ->get();
@@ -31,6 +31,7 @@ Route::get('/barang/{id}', [LaporanController::class, 'show'])
 | Login, Register, dan Reset Password
 |--------------------------------------------------------------------------
 */
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
@@ -62,11 +63,22 @@ Route::middleware('guest')->group(function () {
 | Halaman setelah login
 |--------------------------------------------------------------------------
 */
+
 Route::middleware('auth')->group(function () {
 
     // Dashboard
-    Route::get('/dashboard', function () {
+Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    if ($user->role === 'tu') {
+        return view('dashboard-admin');
+    }
+
+    if ($user->role === 'mahasiswa') {
         return view('dashboard');
+    }
+
+    abort(403, 'Akses ditolak.');
     })->name('dashboard');
 
     // Beranda setelah login
@@ -74,43 +86,44 @@ Route::middleware('auth')->group(function () {
         return redirect()->route('dashboard');
     })->name('beranda');
 
-  
-/*
-/*
-|--------------------------------------------------------------------------
-| Daftar Barang Hilang
-|--------------------------------------------------------------------------
-*/
-Route::get('/barang-hilang', function () {
-    $laporan = Laporan::with('foto')
-        ->where('jenis_laporan', 'Hilang')
-        ->where('status', 'Dipublikasikan')
-        ->latest()
-        ->paginate(4);
+    /*
+    |--------------------------------------------------------------------------
+    | Daftar Barang Hilang
+    |--------------------------------------------------------------------------
+    */
 
-    return view('barang-hilang', compact('laporan'));
-})->name('barang.hilang');
+    Route::get('/barang-hilang', function () {
+        $laporan = Laporan::with('foto')
+            ->where('jenis_laporan', 'Hilang')
+            ->whereIn('status', ['Dipublikasikan', 'Selesai'])
+            ->latest()
+            ->paginate(4);
 
-/*
-|--------------------------------------------------------------------------
-| Daftar Barang Ditemukan
-|--------------------------------------------------------------------------
-*/
-Route::get('/barang-ditemukan', function () {
-    $laporan = \App\Models\Laporan::with('foto')
-        ->where('jenis_laporan', 'Ditemukan')
-        ->where('status', 'Dipublikasikan')
-        ->latest()
-        ->paginate(4);
+        return view('barang-hilang', compact('laporan'));
+    })->name('barang.hilang');
 
-    return view('barang-ditemukan', compact('laporan'));
-})->name('barang.ditemukan');
+    /*
+    |--------------------------------------------------------------------------
+    | Daftar Barang Ditemukan
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/barang-ditemukan', function () {
+        $laporan = Laporan::with('foto')
+            ->where('jenis_laporan', 'Ditemukan')
+            ->whereIn('status', ['Dipublikasikan', 'Selesai'])
+            ->latest()
+            ->paginate(4);
+
+        return view('barang-ditemukan', compact('laporan'));
+    })->name('barang.ditemukan');
 
     /*
     |--------------------------------------------------------------------------
     | Pilihan Jenis Laporan
     |--------------------------------------------------------------------------
     */
+
     Route::get('/pilih-laporan', function () {
         return view('pilih-laporan');
     })->name('laporkan.pilih');
@@ -124,6 +137,7 @@ Route::get('/barang-ditemukan', function () {
     | Form dan Penyimpanan Laporan Barang Hilang
     |--------------------------------------------------------------------------
     */
+
     Route::get('/laporkan-barang-hilang', function () {
         return view('laporkan-hilang');
     })->name('laporkan.hilang');
@@ -138,6 +152,7 @@ Route::get('/barang-ditemukan', function () {
     | Form dan Penyimpanan Laporan Barang Ditemukan
     |--------------------------------------------------------------------------
     */
+
     Route::get('/laporkan-barang-ditemukan', function () {
         return view('laporkan-ditemukan');
     })->name('laporkan.ditemukan');
@@ -148,27 +163,52 @@ Route::get('/barang-ditemukan', function () {
     ])->name('laporkan.ditemukan.simpan');
 
     /*
-|--------------------------------------------------------------------------
-| Verifikasi Laporan oleh TU
-|--------------------------------------------------------------------------
-*/
-Route::middleware('role.tu')->group(function () {
-    Route::patch('/tu/laporan/{id}/setujui', [
-        LaporanController::class,
-        'setujui',
-    ])->name('tu.laporan.setujui');
+    |--------------------------------------------------------------------------
+    | Verifikasi Laporan oleh TU
+    |--------------------------------------------------------------------------
+    */
 
-    Route::patch('/tu/laporan/{id}/tolak', [
-        LaporanController::class,
-        'tolak',
-    ])->name('tu.laporan.tolak');
-});
+    Route::middleware('role.tu')->group(function () {
+
+        // Daftar laporan untuk verifikasi TU
+        Route::get('/tu/verifikasi', [
+            LaporanController::class,
+            'verifikasi',
+        ])->name('tu.verifikasi');
+
+        // Detail laporan untuk verifikasi TU
+        Route::get('/tu/verifikasi/{id}', [
+            LaporanController::class,
+            'detailVerifikasi',
+        ])->whereNumber('id')
+          ->name('tu.verifikasi.detail');
+
+        // Persetujuan laporan
+        Route::patch('/tu/laporan/{id}/setujui', [
+            LaporanController::class,
+            'setujui',
+        ])->whereNumber('id')
+          ->name('tu.laporan.setujui');
+
+        // Penolakan laporan
+        Route::patch('/tu/laporan/{id}/tolak', [
+            LaporanController::class,
+            'tolak',
+        ])->whereNumber('id')
+          ->name('tu.laporan.tolak');
+    });
+
+
+    Route::patch('/tu/laporan/{id}/selesai', [LaporanController::class, 'selesai'])
+    ->whereNumber('id')
+    ->name('tu.laporan.selesai');
 
     /*
     |--------------------------------------------------------------------------
     | Logout
     |--------------------------------------------------------------------------
     */
+
     Route::post('/logout', [
         AuthController::class,
         'logout',

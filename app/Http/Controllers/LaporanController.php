@@ -126,18 +126,54 @@ class LaporanController extends Controller
         }
     }
 
+        /**
+     * Halaman daftar verifikasi laporan oleh Tata Usaha.
+     */
+    public function verifikasi(Request $request)
+    {
+        $tab = $request->query('tab', 'semua');
+
+        $statusTab = [
+            'menunggu'  => 'Menunggu Verifikasi',
+            'disetujui' => 'Dipublikasikan',
+            'ditolak'   => 'Ditolak',
+            'selesai'   => 'Selesai',
+        ];
+
+        $query = Laporan::with('foto')->latest();
+
+        if (array_key_exists($tab, $statusTab)) {
+            $query->where('status', $statusTab[$tab]);
+        } else {
+            $tab = 'semua';
+        }
+
+        $laporan = $query->paginate(6)->withQueryString();
+
+        return view('verifikasi', compact('laporan', 'tab'));
+    }
+
+    /**
+     * Halaman detail laporan untuk proses verifikasi Tata Usaha.
+     */
+    public function detailVerifikasi($id)
+    {
+        $laporan = Laporan::with(['foto', 'pelapor'])->findOrFail($id);
+
+        return view('verifikasi-detail', compact('laporan'));
+    }
+
     /**
      * Halaman detail laporan (publik, hanya yang sudah dipublikasikan).
      */
     public function show($id)
     {
-        $laporan = Laporan::with('foto')
-            ->where('status', 'Dipublikasikan')
-            ->findOrFail($id);
+    $laporan = Laporan::with('foto')
+        ->whereIn('status', ['Dipublikasikan', 'Selesai'])
+        ->findOrFail($id);
 
-        return view('barang-detail', compact('laporan'));
+    return view('barang-detail', compact('laporan'));
     }
-
     /**
      * Menyetujui laporan oleh Tata Usaha.
      */
@@ -189,6 +225,30 @@ class LaporanController extends Controller
         return back()->with(
             'success',
             'Laporan berhasil ditolak.'
+        );
+    }
+
+    /**
+     * Menandai laporan sebagai selesai oleh Tata Usaha.
+     */
+    public function selesai($id)
+    {
+        $laporan = Laporan::findOrFail($id);
+
+        if ($laporan->status !== 'Dipublikasikan') {
+            return back()->with(
+                'error',
+                'Hanya laporan yang sudah dipublikasikan yang dapat diselesaikan.'
+            );
+        }
+
+        $laporan->update([
+            'status' => 'Selesai',
+        ]);
+
+        return back()->with(
+            'success',
+            'Laporan berhasil diselesaikan.'
         );
     }
 }

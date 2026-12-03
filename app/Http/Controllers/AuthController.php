@@ -44,26 +44,44 @@ public function register(Request $request)
         ->with('success', 'Registrasi berhasil! Silakan login terlebih dahulu.');
 }
 
-    public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'nim_nip' => ['required', 'string'],
-            'password' => ['required', 'string'],
-        ]);
+    
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
+public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'nim_nip' => ['required', 'string'],
+        'password' => ['required', 'string'],
+    ]);
 
-            return redirect()->intended(route('dashboard'))
-                ->with('success', 'Berhasil masuk ke TemuBarang.');
-        }
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
 
-        return back()
-            ->withErrors([
-                'nim_nip' => 'NIM/NIP atau kata sandi tidak sesuai.',
-            ])
-            ->onlyInput('nim_nip');
+        $user = Auth::user();
+
+        if ($user->role === 'tu') {
+    return redirect()->route('dashboard')
+        ->with('success', 'Berhasil masuk sebagai TU.');
     }
+
+    if ($user->role === 'mahasiswa') {
+        return redirect()->route('dashboard')
+            ->with('success', 'Berhasil masuk ke TemuBarang.');
+    }
+
+        Auth::logout();
+
+        return redirect()->route('login')
+            ->withErrors([
+                'nim_nip' => 'Role akun tidak dikenali.',
+            ]);
+    }
+
+    return back()
+        ->withErrors([
+            'nim_nip' => 'NIM/NIP atau kata sandi tidak sesuai.',
+        ])
+        ->onlyInput('nim_nip');
+}
 
     
 public function showForgotPassword()
