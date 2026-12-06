@@ -403,15 +403,14 @@
                         </span>
 
                         <input
-                            id="nim_nip"
-                            type="text"
-                            name="nim_nip"
-                            placeholder="Masukkan User ID (NIM / NIP)"
-                            value="{{ old('nim_nip') }}"
-                            autocomplete="username"
-                            required
-                            autofocus
-                        >
+                        id="nim_nip"
+                        type="text"
+                        name="nim_nip"
+                        placeholder="Masukkan User ID (NIM / NIP)"
+                        value=""
+                        autocomplete="off"
+                        required
+                    >
                     </div>
                 </div>
 
@@ -431,13 +430,14 @@
                         </span>
 
                         <input
-                            id="password"
-                            type="password"
-                            name="password"
-                            placeholder="Masukkan Password"
-                            autocomplete="current-password"
-                            required
-                        >
+                        id="password"
+                        type="password"
+                        name="password"
+                        placeholder="Masukkan Password"
+                        value=""
+                        autocomplete="new-password"
+                        required
+                    >
                     </div>
                 </div>
 

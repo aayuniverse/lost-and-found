@@ -9,6 +9,7 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Auth\Events\Registered;
 
 class AuthController extends Controller
 {
@@ -23,16 +24,30 @@ class AuthController extends Controller
     }
 
     
+
 public function register(Request $request)
 {
     $validated = $request->validate([
         'nim_nip' => ['required', 'string', 'max:50', 'unique:users,nim_nip'],
         'name' => ['required', 'string', 'max:255'],
-        'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+        'email' => [
+            'required',
+            'email',
+            'max:255',
+            'unique:users,email',
+            function ($attribute, $value, $fail) {
+                if (!str_ends_with(
+                    strtolower($value),
+                    '@student.umrah.ac.id'
+                )) {
+                    $fail('Registrasi hanya dapat menggunakan email resmi mahasiswa UMRAH.');
+                }
+            },
+        ],
         'password' => ['required', 'confirmed', Password::min(8)],
     ]);
 
-    User::create([
+    $user = User::create([
         'nim_nip' => $validated['nim_nip'],
         'name' => $validated['name'],
         'email' => $validated['email'],
@@ -40,11 +55,12 @@ public function register(Request $request)
         'role' => 'mahasiswa',
     ]);
 
-    return redirect()->route('login')
-        ->with('success', 'Registrasi berhasil! Silakan login terlebih dahulu.');
-}
+    event(new Registered($user));
 
-    
+    // Mahasiswa tidak login otomatis setelah registrasi
+    return redirect()->route('login')
+    ->with('success', 'Registrasi berhasil! Silakan cek Gmail UMRAH untuk verifikasi email, lalu login menggunakan NIM dan password.');
+}
 
 public function login(Request $request)
 {
@@ -58,15 +74,21 @@ public function login(Request $request)
 
         $user = Auth::user();
 
-        if ($user->role === 'tu') {
-    return redirect()->route('dashboard')
-        ->with('success', 'Berhasil masuk sebagai TU.');
-    }
+        // Mahasiswa belum verifikasi email
+        if ($user->role === 'mahasiswa' && !$user->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice')
+                ->with('warning', 'Email kamu belum diverifikasi. Silakan cek Gmail UMRAH terlebih dahulu.');
+        }
 
-    if ($user->role === 'mahasiswa') {
-        return redirect()->route('dashboard')
-            ->with('success', 'Berhasil masuk ke TemuBarang.');
-    }
+        if ($user->role === 'tu') {
+            return redirect()->route('dashboard')
+                ->with('success', 'Berhasil masuk sebagai TU.');
+        }
+
+        if ($user->role === 'mahasiswa') {
+            return redirect()->route('dashboard')
+                ->with('success', 'Berhasil masuk ke LostAndFound.');
+        }
 
         Auth::logout();
 
@@ -82,7 +104,6 @@ public function login(Request $request)
         ])
         ->onlyInput('nim_nip');
 }
-
     
 public function showForgotPassword()
 {
